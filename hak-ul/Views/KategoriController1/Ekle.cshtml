@@ -1,0 +1,23 @@
+﻿@model hak_Model.Data.Kategori
+
+
+@{
+    Layout = "~/Shared/_Layout.cshtml";
+    ViewData["Title"] = "Kategori Ekle";
+}
+
+<h2>Kategori Ekle</h2>
+
+<form method="post">
+    <div class="form-group">
+        <label asp-for="Ad"></label>
+        <input asp-for="Ad" class="form-control" />
+        <span asp-validation-for="Ad" class="text-danger"></span>
+    </div>
+    <button type="submit" class="btn btn-primary">Kaydet</button>
+</form>
+
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

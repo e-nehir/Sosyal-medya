@@ -1,0 +1,510 @@
+﻿@model IEnumerable<hak_Model.Data.SMQuestion>
+
+@{
+    ViewData["Title"] = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container">
+    <h2>@ViewData["Title"]</h2>
+
+    <a href="/Question/Create" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#QuestionCreateModal">Question Add</a>
+    <!-- Question Create Modal -->
+    <div class="modal QuestionText" id="QuestionCreateModal" tabindex="-1" aria-labelledby="QuestionCreateModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-content">
+                    <form asp-action="Create" asp-controller="Question" method="post" enctype="multipart/form-data">
+                        <div class="modal-header">
+                            <h5 class="modal-title" id="videoEkleModalLabel">Yeni Soru Ekle</h5>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Kapat"></button>
+                        </div>
+                        <div class="modal-body">
+                            <div class="mb-3">
+                                <label class="form-label">Question Text</label>
+                                <textarea name="QuestionText" class="form-control" required></textarea>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Details</label>
+                                <textarea name="Detail" class="form-control" required></textarea>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Video (isteğe bağlı)</label>
+                                <input type="file" name="VideoFile" class="form-control" />
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">AnsweredDate</label>
+                                <input type="date" name="AnsweredDate" class="form-control" />
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Platform Name</label>
+                                <select name="PlatformId" class="form-control" required>
+                                    @if (ViewBag.Kategoriler != null)
+                                    {
+                                        foreach (SelectListItem kategori in ViewBag.Kategoriler)
+                                        {
+                                            <option value="@kategori.Value">@kategori.Text</option>
+                                        }
+                                    }
+                                    else
+                                    {
+                                        <option value="">Platform bulunamadı</option>
+                                    }
+                                </select>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">User Name</label>
+                                <select name="UserId" class="form-control" required>
+                                    @if (ViewBag.Kullanicilar != null)
+                                    {
+                                        foreach (SelectListItem kullanici in ViewBag.Kullanicilar)
+                                        {
+                                            <option value="@kullanici.Value">@kullanici.Text</option>
+                                        }
+                                    }
+                                    else
+                                    {
+                                        <option value="">Kullanıcı bulunamadı</option>
+                                    }
+                                </select>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Question Type</label>
+                                <select name="TypeId" class="form-control" required>
+                                    @if (ViewBag.TipList != null)
+                                    {
+                                        foreach (SelectListItem kullanici in ViewBag.TipList)
+                                        {
+                                            <option value="@kullanici.Value">@kullanici.Text</option>
+                                        }
+                                    }
+                                    else
+                                    {
+                                        <option value="">Soru Tipi bulunamadı</option>
+                                    }
+                                </select>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Social Name</label>
+                                <textarea name="SocialUserName" class="form-control" required></textarea>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Statu</label>
+                                <select name="durumu" class="form-control" required>
+                                    @if (ViewBag.durumList != null)
+                                    {
+                                        foreach (SelectListItem durum in ViewBag.durumList)
+                                        {
+                                            <option value="@durum.Value">@durum.Text</option>
+                                        }
+                                    }
+                                    else
+                                    {
+                                        <option value="">Durum bulunamadı</option>
+                                    }
+                                </select>
+                            </div>
+
+
+                        </div>
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Kapat</button>
+                            <button type="submit" class="btn btn-primary">Kaydet</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <main>
+        <div class="container-fluid px-4">
+            @*  <h1 class="mt-4">Tables</h1>
+        <ol class="breadcrumb mb-4">
+            <li class="breadcrumb-item"><a href="index.html">Dashboard</a></li>
+            <li class="breadcrumb-item active">Tables</li>
+        </ol> *@
+            <div class="card mb-4">
+                @*    <div class="card-body">
+                DataTables is a third party plugin that is used to generate the demo table below. For more information about DataTables, please visit the
+                <a target="_blank" href="https://datatables.net/">official DataTables documentation</a>
+                .
+            </div> *@
+            </div>
+            <div class="card mb-4">
+                <div class="card-header">
+                    @*  <i class="fas fa-table me-1"></i>
+                DataTable Example *@
+                </div>
+                <div class="card-body">
+                    <table id="datatablesSimple">
+                        <thead>
+                            <tr>
+
+                                <th>No</th>
+                                <th>Soru</th>
+                                <th>Detay</th>
+                                <th>Link</th>
+                                <th>S.Tarih</th>
+                                <th>Sosyal Ağ</th>
+                                <th>Kullanan</th>
+                                <th>Tip</th>
+                                <th>İzleyici</th>
+                                <th>Durumu</th>
+                                <th>AktifMi</th>
+                                <th>K.Tarihi</th>
+                                <th>D.Tarihi</th>
+                                <th>Sil</th>
+                                <th>Düzelt</th>
+                                <th>Göster</th>
+                            </tr>
+                        </thead>
+                        <tfoot>
+                            <tr>
+
+                                <th>No</th>
+                                <th>Soru</th>
+                                <th>Detay</th>
+                                <th>Link</th>
+                                <th>S.Tarih</th>
+                                <th>Sosyal Ağ</th>
+                                <th>Kullanan</th>
+                                <th>Tip</th>
+                                <th>İzleyici</th>
+                                <th>Durumu</th>
+                                <th>AktifMi</th>
+                                <th>K.Tarihi</th>
+                                <th>D.Tarihi</th>
+
+                                <th>Sil</th>
+                                <th>Düzelt</th>
+                                <th>Göster</th>
+                            </tr>
+                        </tfoot>
+                        <tbody>
+                            @foreach (var item in Model)
+                            {
+                                <tr>
+                                    <td>@item.Id</td>
+                                    <td>@item.QuestionText</td>
+                                    <td>@item.Detail</td>
+                                    <td>                                     
+                                            <video src="~/foto/video/@item.AnsweredVideoLink" alt="Video" controls style="max-width:50px;" />
+                                     </td>
+
+                                    <td>@item.AnsweredDate</td>
+                                    <td>@item.plat.PlatformName</td>
+                                    <td>@item.kullanan.Name</td>
+                                    <td>@item.tip.Type</td>
+                                    <td>@item.SocialUserName</td>
+                                    <td>@item.durumu</td>
+                                    <td>@item.AktifMi</td>
+                                    <td>@item.KTarih</td>
+                                    <td>@item.DTarih</td>
+                                    <td>
+                                        <button type="button" class="btn btn-danger btn-sm" data-bs-toggle="modal" data-bs-target="#deleteModal-@item.Id">
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-trash3" viewBox="0 0 16 16">
+                                                <path d="M6.5 1h3a.5.5 0 0 1 .5.5v1H6v-1a.5.5 0 0 1 .5-.5M11 2.5v-1A1.5 1.5 0 0 0 9.5 0h-3A1.5 1.5 0 0 0 5 1.5v1H1.5a.5.5 0 0 0 0 1h.538l.853 10.66A2 2 0 0 0 4.885 16h6.23a2 2 0 0 0 1.994-1.84l.853-10.66h.538a.5.5 0 0 0 0-1zm1.958 1-.846 10.58a1 1 0 0 1-.997.92h-6.23a1 1 0 0 1-.997-.92L3.042 3.5zm-7.487 1a.5.5 0 0 1 .528.47l.5 8.5a.5.5 0 0 1-.998.06L5 5.03a.5.5 0 0 1 .47-.53Zm5.058 0a.5.5 0 0 1 .47.53l-.5 8.5a.5.5 0 1 1-.998-.06l.5-8.5a.5.5 0 0 1 .528-.47M8 4.5a.5.5 0 0 1 .5.5v8.5a.5.5 0 0 1-1 0V5a.5.5 0 0 1 .5-.5" />
+                                            </svg>
+                                        </button>
+                                    </td>
+                                    <td>
+                                        <button type="button" class="btn btn-warning btn-sm" data-bs-toggle="modal" data-bs-target="#editModal-@item.Id">
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-pencil" viewBox="0 0 16 16">
+                                                <path d="M12.146.146a.5.5 0 0 1 .708 0l3 3a.5.5 0 0 1 0 .708l-10 10a.5.5 0 0 1-.168.11l-5 2a.5.5 0 0 1-.65-.65l2-5a.5.5 0 0 1 .11-.168zM11.207 2.5 13.5 4.793 14.793 3.5 12.5 1.207zm1.586 3L10.5 3.207 4 9.707V10h.5a.5.5 0 0 1 .5.5v.5h.5a.5.5 0 0 1 .5.5v.5h.293zm-9.761 5.175-.106.106-1.528 3.821 3.821-1.528.106-.106A.5.5 0 0 1 5 12.5V12h-.5a.5.5 0 0 1-.5-.5V11h-.5a.5.5 0 0 1-.468-.325" />
+                                            </svg>
+                                        </button>
+                                    </td>
+
+                                    <td>
+                                        <button type="button" class="btn btn-info btn-sm" data-bs-toggle="modal" data-bs-target="#videoModal-@item.Id">
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-ticket-detailed-fill" viewBox="0 0 16 16">
+                                                <path d="M0 4.5A1.5 1.5 0 0 1 1.5 3h13A1.5 1.5 0 0 1 16 4.5V6a.5.5 0 0 1-.5.5 1.5 1.5 0 0 0 0 3 .5.5 0 0 1 .5.5v1.5a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 0 11.5V10a.5.5 0 0 1 .5-.5 1.5 1.5 0 1 0 0-3A.5.5 0 0 1 0 6zm4 1a.5.5 0 0 0 .5.5h7a.5.5 0 0 0 0-1h-7a.5.5 0 0 0-.5.5m0 5a.5.5 0 0 0 .5.5h7a.5.5 0 0 0 0-1h-7a.5.5 0 0 0-.5.5M4 8a1 1 0 0 0 1 1h6a1 1 0 1 0 0-2H5a1 1 0 0 0-1 1" />
+                                            </svg>
+                                        </button>
+                                    </td>
+
+
+
+                                </tr>
+                            }
+
+                        </tbody>
+
+
+                        @foreach (var item in Model)
+                        {
+                            <div class="modal fade" id="videoModal-@item.Id" tabindex="-1" aria-labelledby="QuestionModalLabel-@item.Id" aria-hidden="true">
+                                <div class="modal-dialog modal-lg">
+                                    <div class="modal-content">
+                                        <div class="modal-header">
+                                            <h5 class="modal-title" id="QuestionModalLabel-@item.Id">@item.QuestionText Detayları</h5>
+                                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Kapat"></button>
+                                        </div>
+                                        <div class="modal-body">
+                                            <p><strong>Soru:</strong> @item.QuestionText</p>
+                                            <p><strong>Detay:</strong> @item.Detail</p>
+                                            <p><strong>Sosyal Ağ:</strong> @item.plat?.PlatformName</p>
+                                            <p><strong>Kullanıcı:</strong> @item.kullanan?.Name</p>
+                                            <p><strong>Soru Tipi:</strong> @item.tip?.Type</p>
+                                            <p><strong>Tarih:</strong> @item.AnsweredDate</p>
+                                            <p>
+                                                <strong>Son Durum:</strong> @item.durumu
+                                            </p>
+
+                                            <p>
+                                                <strong>Video:</strong><br />
+                                                @if (!string.IsNullOrEmpty(item.AnsweredVideoLink))
+                                                {
+                                                    <video src="~/foto/video/@item.AnsweredVideoLink" controls style="max-width:100%;" />
+                                                }
+                                            </p>
+
+
+                                        </div>
+                                        <div class="modal-footer">
+                                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Kapat</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                        }
+
+
+                        @foreach (var item in Model)
+                        {
+                            <div class="modal PlatformName" id="editModal-@item.Id" tabindex="-1" aria-labelledby="editModalLabel-@item.Id" aria-hidden="true">
+                                <div class="modal-dialog">
+                                    <div class="modal-content">
+                                        <div asp-validation-summary="All" class="text-danger"></div>
+
+                                        <form asp-action="Edit" asp-controller="Question" method="post" enctype="multipart/form-data">
+                                            <input type="hidden" name="Id" value="@item.Id" />
+                                            <div class="mb-3">
+                                                <label class="form-label">Soru</label>
+                                                <input type="text" name="QuestionText" class="form-control" value="@item.QuestionText" required />
+                                            </div>
+                                            <div class="mb-3">
+                                                <label class="form-label">Detay</label>
+                                                <textarea name="Detail" class="form-control" required>@item.Detail</textarea>
+                                            </div>
+                                            <div class="mb-3">
+                                                <label class="form-label">Yeni Video (isteğe bağlı)</label>
+                                                <input type="file" name="VideoFile" class="form-control" />
+                                            </div>
+                                            <div class="mb-3">
+                                                <label class="form-label">Cevap Tarihi  (isteğe bağlı)</label>
+                                                <input type="date" name="AnsweredDate" class="form-control" />
+                                            </div>
+                                            <div class="mb-3">
+                                                <label class="form-label">Sosyal Ağlar</label>
+                                                <select name="PlatformId" class="form-control" required>
+                                                    @foreach (SelectListItem kategori in ViewBag.Kategoriler)
+                                                    {
+                                                        <option value="@kategori.Value">@kategori.Text</option>
+
+                                                    }
+                                                </select>
+                                            </div>
+                                            <div class="mb-3">
+                                                <label class="form-label">Kullanıcı</label>
+                                                <select name="UserId" class="form-control" required>
+                                                    @foreach (SelectListItem kullanici in ViewBag.Kullanicilar)
+                                                    {
+                                                        <option value="@kullanici.Value">@kullanici.Text</option>
+                                                    }
+                                                </select>
+                                            </div>
+                                            <div class="mb-3">
+                                                <label class="form-label">Soru Tip</label>
+                                                <select name="TypeId" class="form-control" required>
+                                                    @foreach (SelectListItem kategori in ViewBag.TipList)
+                                                    {
+                                                        <option value="@kategori.Value">@kategori.Text</option>
+
+                                                    }
+                                                </select>
+                                            </div>
+
+                                            <div class="mb-3">
+                                                <label class="form-label">SM Kullanıcı Adı</label>
+                                                <input type="text" name="SocialUserName" class="form-control" value="@item.SocialUserName" required />
+                                            </div>
+
+                                            <div class="mb-3">
+                                                <label class="form-label">Durum</label>
+                                                <select name="durumu" class="form-control" required>
+                                                    @foreach (SelectListItem durum in ViewBag.durumList)
+                                                    {
+                                                        <option value="@durum.Value">@durum.Text</option>
+                                                    }
+                                                </select>
+                                            </div>
+
+
+                                            <div class="mb-3">
+                                                <label class="form-label">Aktifmi</label>
+                                                <input type="hidden" name="AktifMi" value="false" />
+                                                <input type="checkbox" name="AktifMi" class="form-check-input" value="true" @(item.AktifMi ? "checked=\"checked\"" : "") />
+                                            </div>
+                                            <div class="mb-3">
+                                                <label class="form-label">Düzeltme Tarihi (isteğe bağlı)</label>
+                                                <input type="date" name="DTarih" class="form-control" />
+                                            </div>
+                                            <div class="modal-footer">
+                                                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Kapat</button>
+                                                <button type="submit" class="btn btn-primary">Düzelt</button>
+                                            </div>
+                                        </form>
+
+                                    </div>
+                                </div>
+                            </div>
+                        }
+
+
+                                              @foreach (var item in Model)
+                        {
+                            <div class="modal fPlatformNamee" id="deleteModal-@item.Id" tabindex="-1" aria-labelledby="deleteModalLabel-@item.Id" aria-hidden="true">
+                                <div class="modal-dialog">
+                                    <div class="modal-content">
+                                        <form asp-action="Delete" asp-controller="Question" method="post">
+                                            <div class="modal-PlatformName">
+                                                <h5 class="modal-title" id="deleteModalLabel-@item.Id">Soru Sil</h5>
+                                                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Kapat"></button>
+                                            </div>
+                                            <div class="modal-body">
+                                                <input type="hidden" name="Id" value="@item.Id" />
+                                                <div class="mb-3">
+                                                    <label class="form-label">Question Text</label>
+                                                    <input type="text" name="QuestionText" class="form-control" value="@item.QuestionText" required />
+                                                </div>
+
+                                            </div>
+                                            <div class="modal-body">
+                                                <input type="hidden" name="Id" value="@item.Id" />
+                                                <div class="mb-3">
+                                                    <label class="form-label">Detail</label>
+                                                    <input type="text" name="Detail" class="form-control" value="@item.Detail" required />
+                                                </div>
+
+                                            </div>
+                                            <div class="modal-footer">
+                                                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Kapat</button>
+                                                <button type="submit" class="btn btn-primary">Kaydet</button>
+                                            </div>
+                                        </form>
+                                    </div>
+                                </div>
+                            </div>
+                        }
+
+
+                    </table>
+                </div>
+            </div>
+        </div>
+    </main>
+</div>
+@* <h1>Index</h1>
+
+<p>
+    <a asp-action="Create">Create New</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.QuestionText)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Detail)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.AnsweredVideoLink)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.AnsweredDate)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.PlatformId)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.UserId)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.TypeId)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.SocialUserName)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.durumu)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Id)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.AktifMi)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.KTarih)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.DTarih)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.QuestionText)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Detail)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.AnsweredVideoLink)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.AnsweredDate)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.PlatformId)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.UserId)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.TypeId)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.SocialUserName)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.durumu)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Id)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.AktifMi)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.KTarih)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.DTarih)
+            </td>
+            <td>
+                @Html.ActionLink("Edit", "Edit", new { /* id=item.PrimaryKey */ }) |
+                @Html.ActionLink("Details", "Details", new { /* id=item.PrimaryKey */ }) |
+                @Html.ActionLink("Delete", "Delete", new { /* id=item.PrimaryKey */ })
+            </td>
+        </tr>
+}
+    </tbody>
+</table> *@

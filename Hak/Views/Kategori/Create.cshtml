@@ -1,0 +1,44 @@
+﻿@model hak_Model.Data.SMQuestionPlatform
+
+<h4>SMQuestionPlatform</h4>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="Create">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <div class="form-group">
+                <label asp-for="PlatformName" class="control-label"></label>
+                <input asp-for="PlatformName" class="form-control" />
+                <span asp-validation-for="PlatformName" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Id" class="control-label"></label>
+                <input asp-for="Id" class="form-control" />
+                <span asp-validation-for="Id" class="text-danger"></span>
+            </div>
+            <div class="form-group form-check">
+                <label class="form-check-label">
+                    <input class="form-check-input" asp-for="AktifMi" /> @Html.DisplayNameFor(model => model.AktifMi)
+                </label>
+            </div>
+            <div class="form-group">
+                <label asp-for="KTarih" class="control-label"></label>
+                <input asp-for="KTarih" class="form-control" />
+                <span asp-validation-for="KTarih" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="DTarih" class="control-label"></label>
+                <input asp-for="DTarih" class="form-control" />
+                <span asp-validation-for="DTarih" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Create" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-action="Index">Back to List</a>
+</div>
+

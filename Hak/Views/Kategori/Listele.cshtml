@@ -1,0 +1,213 @@
+﻿@model IEnumerable<hak_Model.Data.SMQuestionPlatform>
+@{
+    ViewData["Title"] = "Listele";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container">
+    <a href="/Kategori/Create" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#kategoriCreateModal">Platform Ekle</a>
+
+
+    <!-- Kategori Create Modal -->
+    <div class="modal PlatformName" id="kategoriCreateModal" tabindex="-1" aria-labelledby="kategoriCreateModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <form asp-action="Create" asp-controller="Kategori" method="post">
+                    <div class="modal-PlatformName">
+                        <h5 class="modal-title" id="kategoriCreateModalLabel">Yeni Kategori Create</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Kapat"></button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="mb-3">
+                            <label class="form-label">Sosyal Ağlar </label>
+                            <input type="text" name="PlatformName" class="form-control" required />
+                        </div>
+
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Kapat</button>
+                        <button type="submit" class="btn btn-primary">Kaydet</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <main>
+        <!-- Kategori Create Modal -->
+
+        <div class="container-fluid px-4">
+            @*  <h1 class="mt-4">Tables</h1> *@
+            @* <ol class="breadcrumb mb-4">
+            <li class="breadcrumb-item"><a href="index.html">Dashboard</a></li>
+            <li class="breadcrumb-item active">Tables</li>
+        </ol> *@
+            @*  <div class="card mb-4">
+            <div class="card-body">
+                DataTables is a third party plugin that is used to generate the demo table below. For more information about DataTables, please visit the
+                <a target="_blank" href="https://datatables.net/">official DataTables documentation</a>
+                .
+            </div>
+        </div> *@
+            <div class="card mb-4">
+                @*   <div class="card-header">
+                <i class="fas fa-table me-1"></i>
+                DataTable Example
+            </div> *@
+                <div class="card-body">
+                    <table id="datatablesSimple">
+                        <thead>
+                            <tr>
+
+                                <th>No</th>
+                                <th>PlatformName</th>
+                                <th>Kategori AktifMi</th>
+                                <th>Kategori Kayıt Tarihi</th>
+                                <th>Kategori Güncelleme Tarihi</th>
+
+                                <th>Sil</th>
+                                <th>Düzelt</th>
+                                <th>Göster</th>
+                            </tr>
+                        </thead>
+                        <tfoot>
+                            <tr>
+
+                                <th>No</th>
+                                <th>PlatformName</th>
+                                <th>Kategori AktifMi</th>
+                                <th>Kategori Kayıt Tarihi</th>
+                                <th>Kategori Güncelleme Tarihi</th>
+
+                                <th>Sil</th>
+                                <th>Düzelt</th>
+                                <th>Göster</th>
+                            </tr>
+                        </tfoot>
+                        <tbody>
+                            @foreach (var item in Model)
+                            {
+                                <tr>
+                                    <td>@item.Id</td>
+                                    <td>@item.PlatformName</td>
+                                    <td>@item.AktifMi</td>
+                                    <td>@item.KTarih</td>
+                                    <td>@item.DTarih</td>
+                                    <td>
+                                        <button type="button" class="btn btn-danger btn-sm" data-bs-toggle="modal" data-bs-target="#deleteModal-@item.Id">
+                                            Sil
+                                        </button>
+                                    </td>
+                                    <td>
+                                        <button type="button" class="btn btn-warning btn-sm" data-bs-toggle="modal" data-bs-target="#editModal-@item.Id">
+                                            Düzelt
+                                        </button>
+                                    </td>
+
+                                    <td>
+                                        <button type="button" class="btn btn-info btn-sm" data-bs-toggle="modal" data-bs-target="#detayModal-@item.Id">
+                                            Detay
+                                        </button>
+                                    </td>
+
+
+                                </tr>
+                            }
+
+                        </tbody>
+                        @foreach (var item in Model)
+                        {
+                            <div class="modal PlatformName" id="detayModal-@item.Id" tabindex="-1" aria-labelledby="detayModalLabel-@item.Id" aria-hidden="true">
+                                <div class="modal-dialog modal-lg">
+                                    <div class="modal-content">
+                                        <div class="modal-PlatformName">
+                                            <h5 class="modal-title" id="detayModalLabel-@item.Id">@item.PlatformName Detayları</h5>
+                                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Kapat"></button>
+                                        </div>
+                                        <div class="modal-body">
+                                            <p><strong>Sosyal Ağ:</strong> @item.PlatformName</p>
+
+
+
+                                        </div>
+                                        <div class="modal-footer">
+                                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Kapat</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                        }
+
+
+                        @foreach (var item in Model)
+                        {
+                            <div class="modal PlatformName" id="editModal-@item.Id" tabindex="-1" aria-labelledby="editModalLabel-@item.Id" aria-hidden="true">
+                                <div class="modal-dialog">
+                                    <div class="modal-content">
+                                        <div asp-validation-summary="All" class="text-danger"></div>
+
+                                        <form asp-action="Edit" asp-controller="Kategori" method="post">
+                                            <input type="hidden" name="Id" value="@item.Id" />
+                                            <div class="mb-3">
+                                                <label class="form-label">Kategari PlatformName</label>
+                                                <input type="text" name="PlatformName" class="form-control" value="@item.PlatformName" required />
+                                            </div>
+                                            <div class="mb-3">
+
+                                                <label class="form-label">Aktifmi</label>
+                                                <input type="hidden" name="AktifMi" value="false" />
+                                                <input type="checkbox" name="AktifMi" class="form-check-input" value="true" @(item.AktifMi ? "checked=\"checked\"" : "") />
+
+                                            </div>
+                                            <div class="mb-3">
+                                                <label class="form-label">Düzenleme Tarihi</label>
+                                                <input type="datetime" name="DTarih" class="form-control" value="@item.DTarih" required />
+                                            </div>
+
+                                            <div class="modal-footer">
+                                                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Kapat</button>
+                                                <button type="submit" class="btn btn-primary">Kaydet</button>
+                                            </div>
+                                        </form>
+
+                                    </div>
+                                </div>
+                            </div>
+                        }
+
+                        @foreach (var item in Model)
+                        {
+                            <div class="modal fPlatformNamee" id="deleteModal-@item.Id" tabindex="-1" aria-labelledby="deleteModalLabel-@item.Id" aria-hidden="true">
+                                <div class="modal-dialog">
+                                    <div class="modal-content">
+                                        <form asp-action="Delete" asp-controller="Kategori" method="post">
+                                            <div class="modal-PlatformName">
+                                                <h5 class="modal-title" id="deleteModalLabel-@item.Id">Kategori Sil</h5>
+                                                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Kapat"></button>
+                                            </div>
+                                            <div class="modal-body">
+                                                <input type="hidden" name="Id" value="@item.Id" />
+                                                <div class="mb-3">
+                                                    <label class="form-label">PlatformName</label>
+                                                    <input type="text" name="PlatformName" class="form-control" value="@item.PlatformName" required />
+                                                </div>
+
+                                            </div>
+                                            <div class="modal-footer">
+                                                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Kapat</button>
+                                                <button type="submit" class="btn btn-primary">Kaydet</button>
+                                            </div>
+                                        </form>
+                                    </div>
+                                </div>
+                            </div>
+                        }
+
+                    </table>
+                </div>
+            </div>
+        </div>
+    </main>
+
+</div>

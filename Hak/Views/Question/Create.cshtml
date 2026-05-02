@@ -1,0 +1,96 @@
+﻿@model hak_Model.Data.SMQuestion
+
+@{
+    ViewData["Title"] = "Create";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h1>Create</h1>
+
+<h4>SMQuestion</h4>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="Create">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <div class="form-group">
+                <label asp-for="QuestionText" class="control-label"></label>
+                <input asp-for="QuestionText" class="form-control" />
+                <span asp-validation-for="QuestionText" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Detail" class="control-label"></label>
+                <input asp-for="Detail" class="form-control" />
+                <span asp-validation-for="Detail" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="AnsweredVideoLink" class="control-label">Video Yükle </label>
+                <input type="file" name="VideoFile" class="form-control" />
+                <span asp-validation-for="AnsweredVideoLink" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="AnsweredDate" class="control-label"></label>
+                <input asp-for="AnsweredDate" class="form-control" />
+                <span asp-validation-for="AnsweredDate" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="PlatformId" class="control-label"></label>
+                <select asp-for="PlatformId" class="form-control" asp-items="ViewBag.Kategoriler"></select>
+                <span asp-validation-for="PlatformId" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label for="TypeId">Kullanıcı</label>
+                <select asp-for="UserId" class="form-control" asp-items="ViewBag.Kullanıcılar">
+                    <option value="">Kullanıcı Seçiniz</option>
+                </select>
+                <span asp-validation-for="TypeId" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label for="TypeId">Soru Tipi</label>
+                <select asp-for="TypeId" class="form-control" asp-items="ViewBag.TipList">
+                    <option value="">Soru Tipi Seçiniz</option>
+                </select>
+                <span asp-validation-for="TypeId" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="SocialUserName" class="control-label"></label>
+                <input asp-for="SocialUserName" class="form-control" />
+                <span asp-validation-for="SocialUserName" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="durumu" class="control-label"></label>
+                <input asp-for="durumu" class="form-control" />
+                <span asp-validation-for="durumu" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Id" class="control-label"></label>
+                <input asp-for="Id" class="form-control" />
+                <span asp-validation-for="Id" class="text-danger"></span>
+            </div>
+            <div class="form-group form-check">
+                <label class="form-check-label">
+                    <input type="hidden" name="AktifMi" value="false" />
+                    <input type="checkbox" name="AktifMi" value="true" class="form-check-input" checked />
+                </label>
+            </div>
+            <div class="form-group">
+                <label asp-for="KTarih" class="control-label"></label>
+                <input asp-for="KTarih" class="form-control" />
+                <span asp-validation-for="KTarih" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="DTarih" class="control-label"></label>
+                <input asp-for="DTarih" class="form-control" />
+                <span asp-validation-for="DTarih" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Create" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-action="Index">Back to List</a>
+</div>
+

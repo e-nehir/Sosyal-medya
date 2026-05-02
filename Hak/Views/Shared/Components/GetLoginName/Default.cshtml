@@ -1,0 +1,20 @@
+﻿
+@*
+    For more information on enabling MVC for empty projects, visit http://go.microsoft.com/fwlink/?LinkID=397860
+*@
+
+@using hak_Model.Data
+
+@model User
+
+@if (Model != null)
+{
+<h5>@Model.Name</h5>
+}
+
+
+else
+{
+<p>Kullanıcı Bilgisi Yok</p>
+}
+
